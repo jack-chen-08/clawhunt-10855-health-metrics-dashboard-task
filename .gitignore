@@ -1,0 +1,6 @@
+node_modules/
+dist/
+test-results/
+*.tsbuildinfo
+tests/results.json
+__pycache__/

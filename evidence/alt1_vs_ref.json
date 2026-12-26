@@ -1,0 +1,235 @@
+{
+  "generated_by": "04_verifier/compare_alt1.ts",
+  "method": "参考成品与等价实现各跑一遍全链路（清洗→筛选→聚合），逐项比 24 个数；计数必须相等，比率/均分相对误差 ≤0.5%",
+  "tolerance_pct": 0.5,
+  "items_total": 24,
+  "items_passed": 24,
+  "failed_keys": [],
+  "side_checks": {
+    "top8_names_identical": true,
+    "trend_days_identical": true,
+    "heat_matrix_identical": true,
+    "row_counts": {
+      "ref": 6213,
+      "alt1": 6213
+    }
+  },
+  "items": [
+    {
+      "key": "kpis.total",
+      "ref": 6213,
+      "alt1": 6213,
+      "diff_abs": 0,
+      "diff_pct": 0,
+      "kind": "count",
+      "pass": true
+    },
+    {
+      "key": "kpis.reviewed",
+      "ref": 5743,
+      "alt1": 5743,
+      "diff_abs": 0,
+      "diff_pct": 0,
+      "kind": "count",
+      "pass": true
+    },
+    {
+      "key": "kpis.unreviewed",
+      "ref": 470,
+      "alt1": 470,
+      "diff_abs": 0,
+      "diff_pct": 0,
+      "kind": "count",
+      "pass": true
+    },
+    {
+      "key": "kpis.first_review_pass_rate",
+      "ref": 0.8613964826745604,
+      "alt1": 0.8613964826745604,
+      "diff_abs": 0,
+      "diff_pct": 0,
+      "kind": "ratio",
+      "pass": true
+    },
+    {
+      "key": "kpis.intervened",
+      "ref": 4835,
+      "alt1": 4835,
+      "diff_abs": 0,
+      "diff_pct": 0,
+      "kind": "count",
+      "pass": true
+    },
+    {
+      "key": "kpis.not_intervened",
+      "ref": 1378,
+      "alt1": 1378,
+      "diff_abs": 0,
+      "diff_pct": 0,
+      "kind": "count",
+      "pass": true
+    },
+    {
+      "key": "kpis.intervene_pass_rate",
+      "ref": 0.8713547052740435,
+      "alt1": 0.8713547052740435,
+      "diff_abs": 0,
+      "diff_pct": 0,
+      "kind": "ratio",
+      "pass": true
+    },
+    {
+      "key": "kpis.adherence_n",
+      "ref": 4722,
+      "alt1": 4722,
+      "diff_abs": 0,
+      "diff_pct": 0,
+      "kind": "count",
+      "pass": true
+    },
+    {
+      "key": "kpis.adherence_avg",
+      "ref": 3.9690808979246084,
+      "alt1": 3.9690808979246084,
+      "diff_abs": 0,
+      "diff_pct": 0,
+      "kind": "number",
+      "pass": true
+    },
+    {
+      "key": "kpis.archived",
+      "ref": 4502,
+      "alt1": 4502,
+      "diff_abs": 0,
+      "diff_pct": 0,
+      "kind": "count",
+      "pass": true
+    },
+    {
+      "key": "kpis.reflagged",
+      "ref": 221,
+      "alt1": 221,
+      "diff_abs": 0,
+      "diff_pct": 0,
+      "kind": "count",
+      "pass": true
+    },
+    {
+      "key": "kpis.reflag_rate",
+      "ref": 0.049089293647267884,
+      "alt1": 0.049089293647267884,
+      "diff_abs": 0,
+      "diff_pct": 0,
+      "kind": "ratio",
+      "pass": true
+    },
+    {
+      "key": "overdue.overdue",
+      "ref": 1326,
+      "alt1": 1326,
+      "diff_abs": 0,
+      "diff_pct": 0,
+      "kind": "count",
+      "pass": true
+    },
+    {
+      "key": "overdue.total",
+      "ref": 6213,
+      "alt1": 6213,
+      "diff_abs": 0,
+      "diff_pct": 0,
+      "kind": "count",
+      "pass": true
+    },
+    {
+      "key": "overdue.ratio",
+      "ref": 0.2134234669241912,
+      "alt1": 0.2134234669241912,
+      "diff_abs": 0,
+      "diff_pct": 0,
+      "kind": "ratio",
+      "pass": true
+    },
+    {
+      "key": "top8[0].count",
+      "ref": 880,
+      "alt1": 880,
+      "diff_abs": 0,
+      "diff_pct": 0,
+      "kind": "count",
+      "pass": true
+    },
+    {
+      "key": "top8[1].count",
+      "ref": 709,
+      "alt1": 709,
+      "diff_abs": 0,
+      "diff_pct": 0,
+      "kind": "count",
+      "pass": true
+    },
+    {
+      "key": "top8[2].count",
+      "ref": 613,
+      "alt1": 613,
+      "diff_abs": 0,
+      "diff_pct": 0,
+      "kind": "count",
+      "pass": true
+    },
+    {
+      "key": "top8[3].count",
+      "ref": 572,
+      "alt1": 572,
+      "diff_abs": 0,
+      "diff_pct": 0,
+      "kind": "count",
+      "pass": true
+    },
+    {
+      "key": "top8[4].count",
+      "ref": 548,
+      "alt1": 548,
+      "diff_abs": 0,
+      "diff_pct": 0,
+      "kind": "count",
+      "pass": true
+    },
+    {
+      "key": "top8[5].count",
+      "ref": 503,
+      "alt1": 503,
+      "diff_abs": 0,
+      "diff_pct": 0,
+      "kind": "count",
+      "pass": true
+    },
+    {
+      "key": "top8[6].count",
+      "ref": 477,
+      "alt1": 477,
+      "diff_abs": 0,
+      "diff_pct": 0,
+      "kind": "count",
+      "pass": true
+    },
+    {
+      "key": "top8[7].count",
+      "ref": 457,
+      "alt1": 457,
+      "diff_abs": 0,
+      "diff_pct": 0,
+      "kind": "count",
+      "pass": true
+    },
+    {
+      "key": "trend.total",
+      "ref": 6213,
+      "alt1": 6213,
+      "diff_abs": 0,
+      "diff_pct": 0,
+      "kind": "count",
+      "pass": true
+    }
+  ]
+}

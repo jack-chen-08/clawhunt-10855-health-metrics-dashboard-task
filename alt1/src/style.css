@@ -1,0 +1,593 @@
+/* 等价实现自己的样式表：不复用参考实现的 styles.css，几何口径按 rubric 的数值来。
+   要点：顶栏 56px 定高；五张指标卡等宽等间距（16px 档）；折线 : 分类条 = 2 : 1 且等高；
+   热力图在折线正下方同宽；超时队列表头 sticky top:0；单元格一律 nowrap。 */
+
+:root {
+  --page-bg: #fdf8f4;
+  --card-bg: #ffffff;
+  --border: #efe1d5;
+  --ink: #22262e;
+  --muted: #7a7468;
+  --accent: #e2703a;
+  --accent-soft: #f6c9a8;
+  --good: #3e9b6c;
+  --warn: #d9a02b;
+  --bad: #c2453d;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--page-bg);
+  color: var(--ink);
+  font-family: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', 'Source Han Sans SC', Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- 顶栏：定高 56px ---------- */
+.topbar {
+  height: 56px;
+  flex: 0 0 56px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 0 24px;
+  background: var(--card-bg);
+  border-bottom: 1px solid var(--border);
+}
+
+.brand {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  white-space: nowrap;
+  letter-spacing: 0.2px;
+}
+
+.topbar-meta {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tabs {
+  margin-left: auto;
+  display: flex;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.tab {
+  height: 32px;
+  padding: 0 14px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.tab:hover {
+  color: var(--accent);
+}
+
+.tab.active {
+  background: #fdf0e6;
+  border-color: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* ---------- 容器与筛选条 ---------- */
+.container {
+  flex: 1 1 auto;
+  padding: 16px 24px 8px;
+  min-width: 0;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 16px;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.filter-label {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.segmented {
+  display: inline-flex;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.segmented button {
+  height: 32px;
+  padding: 0 12px;
+  border: 0;
+  border-right: 1px solid var(--border);
+  background: var(--card-bg);
+  color: var(--ink);
+  font-size: 13px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.segmented button:last-child {
+  border-right: 0;
+}
+
+.segmented button.active {
+  background: #fdf0e6;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.custom-range {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.custom-range .dash {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+input[type='date'] {
+  height: 32px;
+  padding: 0 6px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--card-bg);
+  color: var(--ink);
+  font-size: 13px;
+  font-family: inherit;
+}
+
+select {
+  height: 32px;
+  min-width: 118px;
+  padding: 0 8px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--card-bg);
+  color: var(--ink);
+  font-size: 13px;
+  font-family: inherit;
+}
+
+.filter-reset {
+  height: 32px;
+  padding: 0 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--card-bg);
+  color: var(--ink);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.filter-reset:hover {
+  border-color: var(--accent-soft);
+  color: var(--accent);
+}
+
+/* ---------- 指标卡：五张一行等宽、16px 间距 ---------- */
+.kpi-row {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.kpi-card {
+  min-width: 0;
+  padding: 14px 16px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.kpi-label {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.kpi-value {
+  margin: 6px 0 4px;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.kpi-note {
+  margin: 0;
+  font-size: 12px;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ---------- 图表区：折线(2) : 分类条(1)，热力图在折线正下方同宽 ---------- */
+.chart-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  grid-template-areas:
+    'trend category'
+    'heat category';
+  gap: 16px;
+  align-items: start;
+}
+
+.card-trend {
+  grid-area: trend;
+}
+
+.card-category {
+  grid-area: category;
+}
+
+.card-heat {
+  grid-area: heat;
+}
+
+.card {
+  min-width: 0;
+  padding: 14px 16px 10px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.card-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 10px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 22px;
+  white-space: nowrap;
+}
+
+.chart-slot {
+  width: 100%;
+  min-width: 0;
+}
+
+.chart-box {
+  display: block;
+}
+
+/* ---------- 标签 ---------- */
+.tag {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 20px;
+  white-space: nowrap;
+}
+
+.tag-filter,
+.tag-hint {
+  background: #fbf3ec;
+  color: var(--muted);
+}
+
+/* ---------- 状态与提示 ---------- */
+.state,
+.notice {
+  padding: 40px 24px;
+  background: var(--card-bg);
+  border: 1px dashed var(--border);
+  border-radius: 10px;
+  text-align: center;
+}
+
+.notice {
+  border-color: var(--accent-soft);
+  background: #fffaf5;
+}
+
+.state-title {
+  margin: 0 0 6px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.state-hint {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* ---------- 超时队列 ---------- */
+.page-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.page-title {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 0;
+  font-size: 18px;
+  white-space: nowrap;
+}
+
+.page-sub {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.export-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+}
+
+.export-count {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.export-btn {
+  height: 32px;
+  padding: 0 14px;
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  background: var(--card-bg);
+  color: var(--accent);
+  font-size: 13px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.export-btn:hover {
+  background: #fdf0e6;
+}
+
+.table-wrap {
+  max-height: 560px;
+  overflow: auto;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.queue-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 13px;
+}
+
+.queue-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  padding: 8px 10px;
+  background: #fbf3ec;
+  border-bottom: 1px solid var(--border);
+  font-weight: 600;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.queue-table td {
+  padding: 7px 10px;
+  border-bottom: 1px solid #f6ede5;
+  white-space: nowrap;
+}
+
+.queue-table tbody tr:hover {
+  background: #fffaf5;
+}
+
+.queue-table tfoot td {
+  position: sticky;
+  bottom: 0;
+  background: #fbf3ec;
+  border-top: 1px solid var(--border);
+  font-weight: 600;
+}
+
+.total-label {
+  text-align: right;
+}
+
+.total-value {
+  color: var(--bad);
+}
+
+.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.mono {
+  font-family: ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace;
+  font-size: 12px;
+}
+
+/* ---------- 班次与管理师 ---------- */
+.staff-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-areas:
+    'shifts scatter'
+    'drawer drawer';
+  gap: 16px;
+  align-items: start;
+}
+
+[data-testid='card-shifts'] {
+  grid-area: shifts;
+}
+
+[data-testid='card-scatter'] {
+  grid-area: scatter;
+}
+
+.drawer {
+  grid-area: drawer;
+}
+
+.shift-table,
+.drawer-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.shift-table th,
+.shift-table td,
+.drawer-table th,
+.drawer-table td {
+  padding: 7px 10px;
+  border-bottom: 1px solid #f6ede5;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.shift-table thead th,
+.drawer-table thead th {
+  background: #fbf3ec;
+  font-weight: 600;
+}
+
+.rate-cell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.rate-bar {
+  display: inline-block;
+  width: 96px;
+  height: 8px;
+  border-radius: 4px;
+  background: #f6ede5;
+  overflow: hidden;
+}
+
+.rate-bar-fill {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+}
+
+.drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.drawer-close {
+  height: 28px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--card-bg);
+  color: var(--ink);
+  font-size: 12px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.drawer-close:hover {
+  border-color: var(--accent-soft);
+  color: var(--accent);
+}
+
+/* ---------- 页脚 ---------- */
+.foot {
+  padding: 0 24px 20px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* ---------- 窄屏（768）：指标卡 2 列，图表与班组各占一行 ---------- */
+@media (max-width: 900px) {
+  .container {
+    padding: 12px 16px 8px;
+  }
+
+  .topbar {
+    gap: 12px;
+    padding: 0 16px;
+  }
+
+  .topbar-meta {
+    display: none;
+  }
+
+  .kpi-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .chart-grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'trend'
+      'category'
+      'heat';
+  }
+
+  .staff-grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'shifts'
+      'scatter'
+      'drawer';
+  }
+}

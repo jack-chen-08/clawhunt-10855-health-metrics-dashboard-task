@@ -1,0 +1,11 @@
+{
+  "name": "health-metric-verifier",
+  "private": true,
+  "version": "1.0.0",
+  "description": "18 条断言机闸（纯 node + tsx，无需浏览器）",
+  "scripts": {
+    "verify:reference": "cd ../03_reference && TARGET=03_reference ./node_modules/.bin/tsx ../04_verifier/verify.ts",
+    "verify:alt1": "cd ../alt1 && TARGET=alt1 ./node_modules/.bin/tsx ../04_verifier/verify.ts"
+  },
+  "type": "module"
+}

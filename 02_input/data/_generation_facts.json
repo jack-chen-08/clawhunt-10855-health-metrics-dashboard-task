@@ -1,0 +1,65 @@
+{
+  "seed": 20260820,
+  "data_start": "2026-08-20",
+  "data_end": "2026-11-13",
+  "days": 86,
+  "rows": {
+    "checks": 17880,
+    "staff": 128,
+    "check_events": 89800,
+    "review_rules": 24,
+    "sites": 36
+  },
+  "rules_active": 16,
+  "rules_obsolete": 8,
+  "unique_checks": 17827,
+  "channel_share": {
+    "到店体检": 0.4213,
+    "企业团检": 0.2381,
+    "社区筛查": 0.1916,
+    "上门采样": 0.149
+  },
+  "status_counts": {
+    "待复核": 1386,
+    "复核中": 1869,
+    "待干预": 1776,
+    "已归档": 12796
+  },
+  "severity_counts": {
+    "L1": 2159,
+    "L2": 4638,
+    "L3": 6785,
+    "L4": 4245
+  },
+  "reflagged_cases": 716,
+  "peak_hours": [
+    9,
+    10,
+    11,
+    19,
+    20,
+    21
+  ],
+  "dirty": {
+    "duplicate_rows": 53,
+    "archived_without_first_review": 28,
+    "intervened_before_created": 4,
+    "cross_midnight": 1577,
+    "created_at_stored_utc": 44,
+    "adherence_zero_placeholder": 35,
+    "metric_l2_not_in_dictionary": 22,
+    "reflag_event_only": 38,
+    "cohort_duplicate_groups": 840,
+    "inactive_staff_referenced": 10
+  },
+  "events_by_type": {
+    "采集": 17827,
+    "分派": 16871,
+    "复核": 16441,
+    "归档": 12796,
+    "挂起": 10462,
+    "升级": 7337,
+    "转组": 7182,
+    "复查异常": 884
+  }
+}

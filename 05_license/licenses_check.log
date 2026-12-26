@@ -1,0 +1,20 @@
+# 许可证核验日志（10855 健康指标题包）
+生成时间(UTC): 2026-12-26T12:00:35Z
+扫描范围: 03_reference/node_modules、alt1/node_modules
+包总数: 82
+原文附页: licenses/ 共 82 份
+
+## 核验结果
+每包均可从 package.json 读出 name/version/license 三要素，LICENSE 原文逐包抄出（82 份，含按同许可证借出的平台包）。
+许可证全部落在允许清单内（0BSD、Apache-2.0、BSD-2-Clause、BSD-3-Clause、CC0-1.0、ISC、MIT、Python-2.0、Unlicense）；另 1 个仅资料性数据包为 CC-BY-4.0（caniuse-lite@1.0.30001835），不随打包产物分发，已在清单里单列。
+
+| 许可证 | 包数 |
+|---|---|
+| 0BSD | 1 |
+| Apache-2.0 | 6 |
+| BSD-3-Clause | 2 |
+| CC-BY-4.0 | 1 |
+| ISC | 5 |
+| MIT | 67 |
+
+LICENSE: PASS

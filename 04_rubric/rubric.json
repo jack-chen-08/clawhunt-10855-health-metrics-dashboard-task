@@ -1,0 +1,272 @@
+{
+  "schema": "health-metric-dashboard/rubric@1",
+  "generated_by": "04_rubric/build_rubric.mjs",
+  "source": "04_rubric/rubric.source.json",
+  "dataset_seed": 20260820,
+  "total": 18,
+  "counts": {
+    "视觉": 6,
+    "功能": 8,
+    "定量": 4
+  },
+  "modes": {
+    "自动": 16,
+    "目检": 2
+  },
+  "dimensions": [
+    "视觉",
+    "功能",
+    "定量"
+  ],
+  "fields": [
+    "id",
+    "dimension",
+    "title",
+    "method",
+    "expected",
+    "pass"
+  ],
+  "items": [
+    {
+      "id": "V1",
+      "dimension": "视觉",
+      "title": "顶栏与指标卡布局",
+      "method": "自动量取元素外框：1280×800 视口下取顶栏与五张指标卡的外框（tests/layout.spec.ts 用例 V1）",
+      "expected": "顶栏高 56 像素；五张指标卡同一行、等宽（相邻两张宽度差 ≤1 像素）、卡与卡间距 16 像素",
+      "pass": "三处量测全部命中即通过；任一不命中判否",
+      "mode": "自动",
+      "assertion": "03_reference/tests/layout.spec.ts#V1",
+      "requirements": [
+        "R1",
+        "R2"
+      ]
+    },
+    {
+      "id": "V2",
+      "dimension": "视觉",
+      "title": "字阶与主色",
+      "method": "目检为主、计算样式附证：取指标数值与正文字号、页面底色、卡片底色与强调色，与 02_input/design/总览页_1280.png 逐项比对",
+      "expected": "指标数值字号 28 像素、正文 14 像素；页面底色 #FDF8F4、卡片底色 #FFFFFF、强调色 #E2703A，与参考稿一致；无暗色底、无冷青灰主色",
+      "pass": "两档字号与三处色值全部一致、且无偏离参考稿的配色即通过；任一不一致判否",
+      "mode": "目检",
+      "assertion": "人工按 02_input/design/总览页_1280.png 目检；字号与色值口径见 01_requirement/验收口径.md",
+      "requirements": [
+        "R2"
+      ]
+    },
+    {
+      "id": "V3",
+      "dimension": "视觉",
+      "title": "两块图表的位置",
+      "method": "自动量取元素外框：1280×800 视口下取折线卡、分类条卡、热力卡的外框（tests/layout.spec.ts 用例 V3）",
+      "expected": "折线与分类分布左右并排（顶边纵坐标差 ≤2 像素、横向不重叠）且等高（高度差 ≤2 像素）；热力块在折线正下方且与折线同宽（宽度差 ≤2 像素）",
+      "pass": "并排、等高、同宽三项全部命中即通过；任一不命中判否",
+      "mode": "自动",
+      "assertion": "03_reference/tests/layout.spec.ts#V3",
+      "requirements": [
+        "R3",
+        "R12"
+      ]
+    },
+    {
+      "id": "V4",
+      "dimension": "视觉",
+      "title": "768 宽度排布",
+      "method": "目检为主、量测附证：768×1024 视口下截图与 02_input/design/768_排布.png 比对，并量取 document.documentElement.scrollWidth 与 window.innerWidth",
+      "expected": "指标卡两列排布；折线、分类条、热力上下堆叠；散点与右侧抽屉上下排布；页面 scrollWidth 等于 innerWidth（无横向滚动条）；表格自身可横向滑动且列不截断",
+      "pass": "两列、堆叠、无横向滚动条三项全部命中即通过；任一不命中判否",
+      "mode": "目检",
+      "assertion": "人工按 02_input/design/768_排布.png 目检；量测口径见 01_requirement/验收口径.md",
+      "requirements": [
+        "R16"
+      ]
+    },
+    {
+      "id": "V5",
+      "dimension": "视觉",
+      "title": "空态与不合法输入",
+      "method": "自动构造输入：零结果筛选（渠道×大类×等级无交集）与非法时间区间（起始晚于结束、早于数据起始日）（tests/layout.spec.ts 用例 V5）",
+      "expected": "出现明确空态文案（含「无符合条件的记录」字样）与区间提示（含「起始日期晚于结束日期」「早于数据起始日」字样）；不出现空白页；控制台零报错",
+      "pass": "文案与零报错全部命中即通过；出现空白页或控制台报错直接判否",
+      "mode": "自动",
+      "assertion": "03_reference/tests/layout.spec.ts#V5",
+      "requirements": [
+        "R7"
+      ]
+    },
+    {
+      "id": "V6",
+      "dimension": "视觉",
+      "title": "表格视觉细节",
+      "method": "自动检查超时队列表格：滚动表格容器后复测表头位置，取等级与环节标签的计算样式与单元格 white-space（tests/layout.spec.ts 用例 V6）",
+      "expected": "表头滚动时位置固定（sticky）；异常等级与超时环节均有色块标签（有背景色、有文字）；单元格 nowrap、列不被压缩换行",
+      "pass": "固定表头、色块标签、不换行三项全部命中即通过；任一不命中判否",
+      "mode": "自动",
+      "assertion": "03_reference/tests/layout.spec.ts#V6",
+      "requirements": [
+        "R4"
+      ]
+    },
+    {
+      "id": "F1",
+      "dimension": "功能",
+      "title": "渠道筛选联动",
+      "method": "自动：依次切换四个渠道，逐处比对五张指标卡、折线、热力、分类条、超时队列与散点六处数值（tests/filters.spec.ts 用例 F1）",
+      "expected": "切换渠道后六处同时变化且同口径一致：卡片总量 = 筛选后个案数 = 折线逐日合计 = 热力 7×24 合计；分类条与 Top 8 收窄后一致；超时队列条数 = 该渠道超时数；散点点位数与各点负载合计与有依从性均分的管理师一致（负载之和不超过有管理师个案数）",
+      "pass": "六处逐项一致即通过；任一处与其余不同口径判否",
+      "mode": "自动",
+      "assertion": "03_reference/tests/filters.spec.ts#F1",
+      "requirements": [
+        "R4",
+        "R8"
+      ]
+    },
+    {
+      "id": "F2",
+      "dimension": "功能",
+      "title": "时间范围三选一",
+      "method": "自动：切近 7 日、近 30 日、自定义区间（连续 10 日），再构造起始晚于结束的非法区间与恢复默认（tests/filters.spec.ts 用例 F2）",
+      "expected": "近 7 日窗口为数据末日往前 7 天；自定义区间按起止重算且地址栏带 from/to；起始晚于结束时给出提示且不渲染图表；切回近 30 日提示消失、数值回到默认",
+      "pass": "四步逐项命中即通过；任一不命中判否",
+      "mode": "自动",
+      "assertion": "03_reference/tests/filters.spec.ts#F2",
+      "requirements": [
+        "R7"
+      ]
+    },
+    {
+      "id": "F3",
+      "dimension": "功能",
+      "title": "分类与等级筛选作用域",
+      "method": "自动：选一个指标大类并叠加一个异常等级（tests/filters.spec.ts 用例 F3）",
+      "expected": "总量、热力、分类条、超时队列四处同步收窄；分类条只剩被选中的一个大类且条数等于总量；卡片标出「已按大类收窄」；Top 8 只在筛选内排序",
+      "pass": "四处一致且收窄提示在即通过；任一不命中判否",
+      "mode": "自动",
+      "assertion": "03_reference/tests/filters.spec.ts#F3",
+      "requirements": [
+        "R8"
+      ]
+    },
+    {
+      "id": "F4",
+      "dimension": "功能",
+      "title": "超时判定口径",
+      "method": "自动：构造用时等于时限的个案（本数据集 16 条），比「用时 ≥ 时限」与「用时 > 时限」两种口径的条数（tests/overdue.spec.ts 用例 F4）",
+      "expected": "等于时限计为超时（达标判定为用时严格小于时限）；超时队列条数等于「≥」口径，不等于「>」口径；超时环节枚举只取「首次复核／干预／两者」三者之一，且与两类超时判定逐条一致",
+      "pass": "条数与枚举口径逐条命中即通过；出现「等于时限算达标」判否",
+      "mode": "自动",
+      "assertion": "03_reference/tests/overdue.spec.ts#F4",
+      "requirements": [
+        "R11"
+      ]
+    },
+    {
+      "id": "F5",
+      "dimension": "功能",
+      "title": "超时队列排序稳定",
+      "method": "自动：取超时用时并列的个案（本数据集 265 组并列、772 处相邻并列），检查并列处顺序并在刷新后复读（tests/overdue.spec.ts 用例 F5）",
+      "expected": "主序为超时用时降序；并列按个案编号升序；刷新页面后顺序逐位不变",
+      "pass": "三层排序与刷新稳定全部命中即通过；并列顺序随实现漂移判否",
+      "mode": "自动",
+      "assertion": "03_reference/tests/overdue.spec.ts#F5",
+      "requirements": [
+        "R5"
+      ]
+    },
+    {
+      "id": "F6",
+      "dimension": "功能",
+      "title": "地址栏筛选可分享",
+      "method": "自动：改筛选读地址栏查询串、刷新复读、直接带参数打开分享链接、点清除、再喂非法参数（tests/filters.spec.ts 用例 F6）",
+      "expected": "参数名固定为 range / from / to / channel / category / severity，页签写在 #/ 后的 hash；带参数的新页面还原同一筛选与同一页签；清除后参数消失并回默认（近 30 日、全部、总览）；非法参数回落默认且不报错",
+      "pass": "五步逐项命中即通过；参数名或还原结果不一致判否",
+      "mode": "自动",
+      "assertion": "03_reference/tests/filters.spec.ts#F6",
+      "requirements": [
+        "R15"
+      ]
+    },
+    {
+      "id": "F7",
+      "dimension": "功能",
+      "title": "导出当前视图",
+      "method": "自动：超时队列页点导出按钮，取下载文件名与导出 CSV 文本（tests/filters.spec.ts 用例 F7）",
+      "expected": "文件名形如 超时队列_<起>_<止>_<渠道>_<大类>_<等级>.csv；CSV 列头列序与页面表头逐列相同；数据行数等于页面显示条数；首行与末行逐列与页面首行末行一致",
+      "pass": "文件名、列头、行数、首末行四项命中即通过；任一不命中判否",
+      "mode": "自动",
+      "assertion": "03_reference/tests/filters.spec.ts#F7",
+      "requirements": [
+        "R9"
+      ]
+    },
+    {
+      "id": "F8",
+      "dimension": "功能",
+      "title": "健康管理师点选联动",
+      "method": "自动：散点图点选一个管理师再点同一点取消，全程监听控制台（tests/filters.spec.ts 用例 F8）",
+      "expected": "点选后右侧抽屉出现该管理师最近 10 条个案（创建时间降序、同刻按个案编号升序）；再点同一点或点关闭即取消；点选与取消全过程控制台零报错",
+      "pass": "抽屉条数、条序、可取消、零报错四项命中即通过；任一不命中判否",
+      "mode": "自动",
+      "assertion": "03_reference/tests/filters.spec.ts#F8",
+      "requirements": [
+        "R6",
+        "R14"
+      ]
+    },
+    {
+      "id": "Q1",
+      "dimension": "定量",
+      "title": "五个指标卡与基线一致",
+      "method": "自动：页面五张卡的 data-value 与 03_reference/kpi_baseline.json 逐项比对（基线由 tools/compute_kpi.ts 从 02_input/data 的 CSV 复算生成，不是手写常量）（tests/kpi.spec.ts 用例 Q1）",
+      "expected": "总个案数与基线差 0；首次复核达标率、干预达标率、依从性均分、复查异常率与基线相对误差 ≤0.5%；卡片上的分母文案与复算值一致",
+      "pass": "五项全部在阈值内即通过；总量含重复行（去重未做）或达标口径用「大于等于」时判否",
+      "mode": "自动",
+      "assertion": "03_reference/tests/kpi.spec.ts#Q1",
+      "requirements": [
+        "R1",
+        "R2",
+        "R11"
+      ]
+    },
+    {
+      "id": "Q2",
+      "dimension": "定量",
+      "title": "复查异常率与基线一致",
+      "method": "自动：按 CSV 复算归档个案与复查异常个案（以复查异常事件表为准），与卡片 data-value 及分母文案比对（tests/kpi.spec.ts 用例 Q2）",
+      "expected": "分子按个案去重（同一 case 多条异常事件只计一次；本数据集有 38 条只在事件表里、字段上为空）；分母为归档个案数；与基线相对误差 ≤0.5%；卡片显示「<分子> / <归档个案数> 条已归档」",
+      "pass": "去重、分母、阈值、文案四项命中即通过；按事件次数累加或分母用非归档个案数判否",
+      "mode": "自动",
+      "assertion": "03_reference/tests/kpi.spec.ts#Q2",
+      "requirements": [
+        "R10"
+      ]
+    },
+    {
+      "id": "Q3",
+      "dimension": "定量",
+      "title": "Top 8 排序与按日趋势一致",
+      "method": "自动：分类条类目轴与序列值与基线逐位比对；折线按日条数与基线逐位比对（tests/kpi.spec.ts 用例 Q3）",
+      "expected": "Top 8 名称、条数与顺序逐位一致，并列按分类名升序；折线日期序列与逐日条数与基线逐位一致（逐日合计等于筛选内个案数）",
+      "pass": "三处逐位一致即通过；并列排序不稳或时区未换算导致逐日条数偏差判否",
+      "mode": "自动",
+      "assertion": "03_reference/tests/kpi.spec.ts#Q3",
+      "requirements": [
+        "R3",
+        "R13"
+      ]
+    },
+    {
+      "id": "Q4",
+      "dimension": "定量",
+      "title": "性能预算",
+      "method": "自动计时：本机预构建 preview 下冷启动一次测到可交互，再改一次渠道筛选测到重绘，并监听 /data 请求（tests/kpi.spec.ts 用例 Q4）",
+      "expected": "首屏可交互 ≤2500 毫秒；筛选到重绘 ≤500 毫秒；筛选期间不重发 /data 请求（首屏五份 CSV 各取一次）",
+      "pass": "两处耗时与请求数三项命中即通过；筛选重读 CSV 直接判否",
+      "mode": "自动",
+      "assertion": "03_reference/tests/kpi.spec.ts#Q4",
+      "requirements": [
+        "R17"
+      ]
+    }
+  ]
+}

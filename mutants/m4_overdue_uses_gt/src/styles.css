@@ -1,0 +1,546 @@
+/* 视觉规范落地处：色值与 src/charts/palette.ts 一致，字号与 02_input/design/*.png 一致。 */
+
+:root {
+  --page-bg: #fdf8f4;
+  --card-bg: #ffffff;
+  --border: #efe1d5;
+  --ink: #22262e;
+  --muted: #7a7468;
+  --accent: #e2703a;
+  --accent-soft: #f6c9a8;
+  --good: #3e9b6c;
+  --warn: #d9a02b;
+  --bad: #c2453d;
+  --font-body: 14px;
+  --font-metric: 28px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--page-bg);
+  color: var(--ink);
+  font-family: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', 'Source Han Sans SC', Arial, sans-serif;
+  font-size: var(--font-body);
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 顶栏：定高 56 像素（视觉条目 V1） */
+.topbar {
+  height: 56px;
+  flex: 0 0 56px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 0 24px;
+  background: var(--card-bg);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-mark {
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+  background: var(--accent);
+}
+
+.brand-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.topbar-meta {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.tabs {
+  margin-left: auto;
+  display: flex;
+  gap: 8px;
+}
+
+.tab {
+  font-size: var(--font-body);
+  font-family: inherit;
+  color: var(--muted);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  padding: 6px 14px;
+  cursor: pointer;
+}
+
+.tab:hover {
+  color: var(--accent);
+}
+
+.tab.active {
+  color: var(--accent);
+  background: #fdf0e6;
+  border-color: var(--accent-soft);
+  font-weight: 600;
+}
+
+.container {
+  flex: 1 1 auto;
+  width: 100%;
+  max-width: 1248px;
+  margin: 0 auto;
+  padding: 16px 24px 28px;
+}
+
+/* 四组筛选 */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 16px;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.filter-label {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.segmented {
+  display: flex;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.segmented button {
+  font-family: inherit;
+  font-size: var(--font-body);
+  padding: 6px 12px;
+  border: 0;
+  border-right: 1px solid var(--border);
+  background: var(--card-bg);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.segmented button:last-child {
+  border-right: 0;
+}
+
+.segmented button.active {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.custom-range {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.custom-range input,
+.filter-group select {
+  font-family: inherit;
+  font-size: var(--font-body);
+  color: var(--ink);
+  padding: 5px 8px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--card-bg);
+}
+
+.dash {
+  color: var(--muted);
+}
+
+.reset {
+  font-family: inherit;
+  font-size: var(--font-body);
+  padding: 7px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: #fbf3ec;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+/* 指标卡：一行五张、等宽、间距 16 像素（视觉条目 V1） */
+.kpi-row {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.kpi-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 16px;
+  min-width: 0;
+}
+
+.kpi-label {
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--font-body);
+}
+
+.kpi-value {
+  margin: 6px 0 4px;
+  font-size: var(--font-metric);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.kpi-note {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* 图表网格：折线与分类分布左右并排且等高，热力块在折线下方与折线同宽（视觉条目 V3） */
+.chart-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  grid-template-areas:
+    'trend category'
+    'heat category';
+  gap: 16px;
+  align-items: start;
+}
+
+.card-trend {
+  grid-area: trend;
+}
+
+.card-category {
+  grid-area: category;
+}
+
+.card-heat {
+  grid-area: heat;
+}
+
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 16px 10px;
+  min-width: 0;
+}
+
+.card-title {
+  margin: 0 0 10px;
+  font-size: 15px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.page-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.page-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.page-sub {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 400;
+}
+
+/* 标签：超时环节与异常等级色块（视觉条目 V6） */
+.tag {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  line-height: 20px;
+  white-space: nowrap;
+}
+
+.tag-filter,
+.tag-hint {
+  background: #fbf3ec;
+  color: var(--muted);
+  font-weight: 400;
+}
+
+/* 表格 */
+.table-wrap {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  max-height: 560px;
+  overflow: auto;
+}
+
+.queue-table,
+.shift-table,
+.drawer-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: var(--font-body);
+}
+
+.queue-table th,
+.shift-table th,
+.drawer-table th {
+  text-align: left;
+  font-weight: 600;
+  color: var(--muted);
+  background: #fdf6ef;
+  border-bottom: 1px solid var(--border);
+  padding: 8px 10px;
+  white-space: nowrap;
+}
+
+.queue-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+.queue-table td,
+.shift-table td,
+.drawer-table td {
+  padding: 7px 10px;
+  border-bottom: 1px solid #f6ece3;
+  white-space: nowrap;
+}
+
+.queue-table tbody tr:hover {
+  background: #fdf6ef;
+}
+
+.queue-table tfoot td {
+  position: sticky;
+  bottom: 0;
+  background: #fdf6ef;
+  font-weight: 600;
+  border-top: 1px solid var(--border);
+}
+
+.total-label {
+  text-align: right;
+}
+
+.mono {
+  font-family: 'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+  font-size: 13px;
+}
+
+.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.rate-cell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.rate-bar {
+  display: inline-block;
+  width: 160px;
+  height: 10px;
+  border-radius: 999px;
+  background: #f6ece3;
+  overflow: hidden;
+}
+
+.rate-bar-fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+}
+
+/* 班次与健康管理师 */
+.staff-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-areas:
+    'shifts scatter'
+    'drawer drawer';
+  gap: 16px;
+  align-items: start;
+}
+
+[data-testid='card-shifts'] {
+  grid-area: shifts;
+}
+
+[data-testid='card-scatter'] {
+  grid-area: scatter;
+}
+
+.drawer {
+  grid-area: drawer;
+}
+
+.drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.drawer-close {
+  font-family: inherit;
+  font-size: var(--font-body);
+  border: 1px solid var(--border);
+  background: #fbf3ec;
+  color: var(--accent);
+  border-radius: 8px;
+  padding: 4px 12px;
+  cursor: pointer;
+}
+
+/* 空态与提示 */
+.state {
+  background: var(--card-bg);
+  border: 1px dashed var(--border);
+  border-radius: 10px;
+  padding: 28px 20px;
+  text-align: center;
+}
+
+.state-warn {
+  border-style: solid;
+  border-color: var(--warn);
+  background: #fdf8ec;
+}
+
+.state-title {
+  margin: 0 0 6px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.state-hint {
+  margin: 0;
+  color: var(--muted);
+}
+
+.export {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.export-btn {
+  font-family: inherit;
+  font-size: var(--font-body);
+  border-radius: 8px;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: #ffffff;
+  padding: 7px 14px;
+  cursor: pointer;
+}
+
+.export-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.export-count {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 24px 16px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* 768 宽度：指标卡两列、图表上下堆叠（视觉条目 V4，目检） */
+@media (max-width: 900px) {
+  .topbar {
+    gap: 12px;
+    padding: 0 12px;
+  }
+
+  .topbar-meta {
+    display: none;
+  }
+
+  .container {
+    padding: 12px 12px 24px;
+  }
+
+  .kpi-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .chart-grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'trend'
+      'category'
+      'heat';
+  }
+
+  .staff-grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'shifts'
+      'scatter'
+      'drawer';
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "generated_by": "04_verifier/determinism_check.py",
+  "generated_at": "2026-12-26T20:01:28+0800",
+  "rule": "每条链路同一输入跑两遍，产物指纹必须逐字节/逐项相同",
+  "cases_total": 5,
+  "cases_ok": 5,
+  "all_ok": true,
+  "summary": {
+    "data_gen": true,
+    "baseline_rewrite": true,
+    "build_dist": true,
+    "verify_verdict": true,
+    "mutant_verdict": true
+  },
+  "cases": [
+    {
+      "name": "data_gen",
+      "what": "gen_data.py --seed 20260820 跑进两个空目录，逐文件 sha256 比对",
+      "runs": [
+        "9fd1544749961b728eeafa1e2b2e8559df615b462c79938d1721dcb084438293",
+        "9fd1544749961b728eeafa1e2b2e8559df615b462c79938d1721dcb084438293"
+      ],
+      "shipped_digest": "9fd1544749961b728eeafa1e2b2e8559df615b462c79938d1721dcb084438293",
+      "files": 6,
+      "same": true,
+      "ok": true,
+      "detail": "两次生成一致且与随包 02_input/data（6 文件）逐字节相同"
+    },
+    {
+      "name": "baseline_rewrite",
+      "what": "03_reference 内 compute_kpi.ts（npm run kpi）连续重写两遍 kpi_baseline.json",
+      "runs": [
+        "8d27dca9dabbc9c569038789e9731354dbc856c0af13ea240bddb8b9ff4f221b",
+        "8d27dca9dabbc9c569038789e9731354dbc856c0af13ea240bddb8b9ff4f221b"
+      ],
+      "before": "8d27dca9dabbc9c569038789e9731354dbc856c0af13ea240bddb8b9ff4f221b",
+      "same": true,
+      "ok": true,
+      "detail": "两次重写与原文件三份 sha256 相同（8d27dca9dabbc9c5…），重写幂等"
+    },
+    {
+      "name": "build_dist",
+      "what": "npm run build 连续两遍（tsc -b && vite build），dist/ 全树内容哈希比对",
+      "runs": [
+        "ed805851d2c7c4045a180a8c1d84c360da498879bb85808f6117dc3c67283764",
+        "ed805851d2c7c4045a180a8c1d84c360da498879bb85808f6117dc3c67283764"
+      ],
+      "same": true,
+      "ok": true,
+      "detail": "两遍 dist 全树哈希相同（ed805851d2c7c404…）"
+    },
+    {
+      "name": "verify_verdict",
+      "what": "verify.ts 在 03_reference 上跑两遍，比 passed/failed/失败断言集合",
+      "runs": [
+        {
+          "exit_code": 0,
+          "passed": 18,
+          "failed": 0,
+          "total": 18,
+          "failed_checks": []
+        },
+        {
+          "exit_code": 0,
+          "passed": 18,
+          "failed": 0,
+          "total": 18,
+          "failed_checks": []
+        }
+      ],
+      "same": true,
+      "ok": true,
+      "detail": "两遍均为 passed=18 failed=0 exit=0，判定完全一致"
+    },
+    {
+      "name": "mutant_verdict",
+      "what": "verify.ts 在 mutants/m5_zero_adherence_as_one 上跑两遍，比失败断言集合",
+      "runs": [
+        {
+          "exit_code": 1,
+          "passed": 17,
+          "failed": 1,
+          "total": 18,
+          "failed_checks": [
+            "Q1"
+          ]
+        },
+        {
+          "exit_code": 1,
+          "passed": 17,
+          "failed": 1,
+          "total": 18,
+          "failed_checks": [
+            "Q1"
+          ]
+        }
+      ],
+      "same": true,
+      "ok": true,
+      "detail": "两遍均 exit=1、失败断言 Q1，判杀结论稳定"
+    }
+  ]
+}

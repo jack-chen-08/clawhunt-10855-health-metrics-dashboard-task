@@ -1,0 +1,24 @@
+# case=variants/partial_fix_d2  target=variants/partial_fix_d2  expect=fail
+# cmd: cd 03_reference && TARGET=variants/partial_fix_d2 /mnt/c/Users/X/Desktop/交付_10855/10855_健康指标题包/03_reference/node_modules/.bin/tsx ../04_verifier/verify.ts
+# date=2026-12-26T20:09:55+0800  exit=1  seconds=2.1
+
+ok   V1 顶栏与指标卡布局  topbar 56px + 5 列等宽 + 16px 间距
+ok   V2 字阶与主色  字号 28/14px 与 #FDF8F4 #FFFFFF #E2703A 三色值齐
+ok   V3 两块图表的位置  2fr:1fr 并排 + 热力在折线正下方
+ok   V4 768 宽度排布  900px 断点内指标卡 2 列
+ok   V5 空态与不合法输入  空态文案在 + 非法区间提示=起始日期晚于结束日期，区间不可用
+ok   V6 表格视觉细节  sticky + nowrap + 标签类
+ok   F1 渠道筛选联动  渠道=企业团检 总量=1430 折线合计=1430 热力合计=1430 队列=313 散点负载=1353
+ok   F2 时间范围三选一  7日=7 30日=30 自定义单日=1 非法=false
+ok   F3 分类与等级筛选作用域  收窄后总量=166 分类条=血脂:166
+FAIL F4 超时判定口径  ≥口径=1336（基线 1326） = >口径1322 + 等于时限(并集)14；首次复核恰好等于时限16 条；环节枚举=两者/干预/首次复核
+ok   F5 超时队列排序稳定  n=1336 降序+并列按编号升序+两次一致+输入反转后逐位一致
+ok   F6 地址栏筛选可分享  参数读写落在 variants/partial_fix_d2/src/view/Filters.tsx
+ok   F7 导出当前视图  列数=10 行数=1336
+ok   F8 健康管理师点选联动  管理师=A001 最近=10 条
+FAIL Q1 五个指标卡与基线一致  总量=6213/6213 已复核=5743/5743 已干预=4835/4835 依从样本=4729/4722 归档=4502/4502 复查异常=221/221 首复=0.8593069824133728/0.8614 干预=0.8707342295760083/0.8714 依从=3.9646859801226473/3.9691 复查=0.049089293647267884/0.0491
+ok   Q2 复查异常率与基线一致  分子=221 去重=221 分母=4502 仅事件表=38
+FAIL Q3 Top 8 排序与按日趋势一致  Top8 首位=血压:880 趋势日数=30 逐日合计=6213
+ok   Q4 性能预算  聚合全链路=14.0ms（≤500） fetch 调用点=2 计时标记=__perf
+SUMMARY target=variants/partial_fix_d2 passed=15 failed=3 total=18
+

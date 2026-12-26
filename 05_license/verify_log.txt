@@ -1,0 +1,54 @@
+# 干净目录复跑验证日志（verify_log）
+
+本文件是「把题包拷到一台没有 node_modules、没有 dist 的干净目录后，一条命令跑完」的全量日志摘要，
+命令、退出码、每段的结论串都在下面；完整日志原文在 `evidence/run_clean_clone.log`（本文件由 `scripts/clean_rerun.py` 生成）。
+
+## 一、复跑环境与命令
+
+- 目录：`/tmp/clean_10855/10855_健康指标题包`（由主包拷贝，**排除** `node_modules`、`dist`、`test-results`、`__pycache__`、`*.tsbuildinfo`、`results.json`，以及两份生成出来的校验文件 `MANIFEST.json` / `evidence/sha256sums.txt`；共 478 个文件 / 11.3 MB，与 `MANIFEST.json` 的 `files_total_excluding_manifest` 同口径）
+- 环境：node v22.24.0 · npm 10.9.9 · python3 3.12.13 · WSL2 Linux
+- 命令：`bash run.sh`（不带 `--fast`，所以含两轮 `npm ci`）
+- 退出码：**0**
+- 末行结论串：**`RESULT: PASS`**（步骤数 18，全部通过）
+- 耗时：约 123.8 秒
+- 补充记录：变异体逐例（6/6 被杀）见 `evidence/mutants.json` 与 `evidence/verifier_mutants_*.txt`；十态矩阵见 `verification-artifacts/matrix.json`（由 `run.sh` 第 18 段产出）；确定性自证见 `verification-artifacts/determinism.json`（第 17 段产出）。
+
+## 二、逐段结论串（摘自 `evidence/run_clean_clone.log`，逐行可查）
+
+| 段 | 命令 | 退出码 | 结论串 |
+|---|---|---|---|
+| 1 | `bash -c cd 02_input/scripts && python3 gen_data.py --check` | 0 | RESULT: PASS |
+| 2 | `bash -c python3 04_verifier/verify_sources.py` | 0 | SOURCES: PASS（L1 逐字节 13 文件 / L2 行数 5 张 CSV / L3 种子三处一致） |
+| 3 | `bash -c cd 03_reference && npm ci --no-audit --no-fund` | 0 | added 82 packages in 5s |
+| 4 | `bash -c cd 03_reference && npm run build` | 0 | ✓ built in 8.12s |
+| 5 | `bash -c cd 03_reference && npm run baseline:check` | 0 | baseline:check OK — 七组键与 CSV 复算逐键一致 |
+| 6 | `bash -c cd 03_reference && TARGET=02_starter ./node_modules/.bin/tsx ../04_verifier/verify.ts` | 0 | SUMMARY target=02_starter passed=15 failed=3 total=18 |
+| 7 | `bash -c cd 04_rubric && node build_rubric.mjs >/dev/null && cd ../03_reference && npm run check:rubric` | 0 | RUBRIC: PASS |
+| 8 | `bash -c python3 04_rubric/build_requirement_map.py --check` | 0 | 落点表同源：docs/REQUIREMENT_MAP.md 与 01_requirement/验收口径.md 均为最新 |
+| 9 | `bash -c cd 03_reference && TARGET=03_reference ./node_modules/.bin/tsx ../04_verifier/verify.ts` | 0 | SUMMARY target=03_reference passed=18 failed=0 total=18 |
+| 10 | `bash -c cd 03_reference && PORT=4317 BASE_URL=http://127.0.0.1:4317 npm test` | 0 | 16 passed (30.3s) |
+| 11 | `bash -c cd alt1 && npm ci --no-audit --no-fund` | 0 | added 23 packages in 2s |
+| 12 | `bash -c cd alt1 && npm run build` | 0 | ✓ built in 311ms |
+| 13 | `bash -c cd alt1 && TARGET=alt1 ./node_modules/.bin/tsx ../04_verifier/verify.ts` | 0 | SUMMARY target=alt1 passed=18 failed=0 total=18 |
+| 14 | `bash -c cd alt1 && PORT=4318 BASE_URL=http://127.0.0.1:4318 npm test` | 0 | 16 passed (19.7s) |
+| 15 | `bash -c cd 03_reference && ./node_modules/.bin/tsx ../04_verifier/compare_alt1.ts` | 0 | alt1_vs_ref items=24 passed=24 failed=0 names=true trend=true heat=true |
+| 16 | `bash -c python3 05_license/collect_licenses.py` | 0 | 包总数 82，原文 82 份，不合规 0 |
+| 17 | `bash -c python3 04_verifier/determinism_check.py` | 0 | DETERMINISM 5/5 条链路两次一致  all_ok=True  -> verification-artifacts/determinism.json |
+| 18 | `bash -c python3 scripts/run_matrix.py` | 0 | MATRIX 10/10 例符合期望  all_ok=True  -> verification-artifacts/matrix.json |
+
+## 三、日志末尾原文
+
+```
+alt1                               expect=pass exit=0   passed=18  failed=0   ok=True  0.95s  -
+variants/partial_fix_d2            expect=fail exit=1   passed=15  failed=3   ok=True  0.95s  F4,Q1,Q3
+mutants/m1_first_review_uses_intervene expect=fail exit=1   passed=17  failed=1   ok=True  0.94s  F4
+mutants/m2_reflag_count_not_dedup  expect=fail exit=1   passed=16  failed=2   ok=True  1.0s  Q1,Q2
+mutants/m3_no_timezone_convert     expect=fail exit=1   passed=16  failed=2   ok=True  0.95s  F4,Q3
+mutants/m4_overdue_uses_gt         expect=fail exit=1   passed=17  failed=1   ok=True  0.96s  F4
+mutants/m5_zero_adherence_as_one   expect=fail exit=1   passed=17  failed=1   ok=True  1.03s  Q1
+mutants/m6_unstable_tie_order      expect=fail exit=1   passed=17  failed=1   ok=True  1.01s  F5
+MATRIX 10/10 例符合期望  all_ok=True  -> verification-artifacts/matrix.json
+================ 结论 ================
+步骤数：18，全部通过
+RESULT: PASS
+```

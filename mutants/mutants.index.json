@@ -1,0 +1,58 @@
+[
+  {
+    "id": "M1",
+    "dir": "m1_first_review_uses_intervene",
+    "mutated_file": "src/agg/review.ts",
+    "mutated_logic": "超时判定里首次复核用时误用 intervened_at − created_at（应为 first_review_at − created_at）",
+    "expected_failed_checks": [
+      "F4"
+    ]
+  },
+  {
+    "id": "M2",
+    "dir": "m2_reflag_count_not_dedup",
+    "mutated_file": "src/agg/kpi.ts",
+    "mutated_logic": "复查异常率分子按复查异常次数累加，而不是按个案去重",
+    "expected_failed_checks": [
+      "Q2"
+    ]
+  },
+  {
+    "id": "M3",
+    "dir": "m3_no_timezone_convert",
+    "mutated_file": "src/data/clean.ts",
+    "mutated_logic": "去掉时区换算：带 Z 后缀的时间戳直接按 UTC 挂钟时间入库（44 行归日错位）",
+    "expected_failed_checks": [
+      "Q1",
+      "Q2",
+      "Q3"
+    ]
+  },
+  {
+    "id": "M4",
+    "dir": "m4_overdue_uses_gt",
+    "mutated_file": "src/agg/review.ts",
+    "mutated_logic": "超时判定改用「大于」：等于时限不再算超时（首复恰好等于时限的个案漏出队列）",
+    "expected_failed_checks": [
+      "F4"
+    ]
+  },
+  {
+    "id": "M5",
+    "dir": "m5_zero_adherence_as_one",
+    "mutated_file": "src/data/clean.ts",
+    "mutated_logic": "依从性 0 分占位值当 1 分计入，而不是视为未评分",
+    "expected_failed_checks": [
+      "Q1"
+    ]
+  },
+  {
+    "id": "M6",
+    "dir": "m6_unstable_tie_order",
+    "mutated_file": "src/agg/review.ts",
+    "mutated_logic": "超时队列并列时不再按个案编号升序（只留主序，并列顺序随输入顺序漂移）",
+    "expected_failed_checks": [
+      "F5"
+    ]
+  }
+]

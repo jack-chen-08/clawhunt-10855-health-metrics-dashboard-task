@@ -1,0 +1,22 @@
+{
+  "name": "health-metric-dashboard-alt1",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "健康指标复核看板的等价实现：无 React、无 ECharts，Vanilla TS + 手写 SVG，与参考实现过同一套 18 条 rubric。",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "preview": "vite preview --host 127.0.0.1",
+    "test": "node scripts/run_tests.mjs",
+    "verify": "TARGET=alt1 ./node_modules/.bin/tsx ../04_verifier/verify.ts"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.1",
+    "@types/node": "^22.10.2",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.5",
+    "tsx": "^4.19.2"
+  }
+}

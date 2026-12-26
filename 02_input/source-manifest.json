@@ -1,0 +1,81 @@
+{
+  "schema": "10855-source-manifest/1",
+  "what": "02_input 全部输入素材（5 份 CSV + 生成端事实台账 + 字段字典/数据说明 + 3 张自绘参考稿 + 生成脚本）的逐字节指纹",
+  "rule": "素材全部自产：无真实客户/单位/人名，无第三方付费素材；seed 固定 → 可完全复现",
+  "seed": 20260820,
+  "seed_in_gen_data_py": 20260820,
+  "data_start": "2026-08-20",
+  "data_end": "2026-11-13",
+  "files_total": 13,
+  "bytes_total": 9567773,
+  "csv_rows": {
+    "02_input/data/check_events.csv": 89800,
+    "02_input/data/checks.csv": 17880,
+    "02_input/data/review_rules.csv": 24,
+    "02_input/data/sites.csv": 36,
+    "02_input/data/staff.csv": 128
+  },
+  "csv_rows_in_facts": {
+    "checks": 17880,
+    "staff": 128,
+    "check_events": 89800,
+    "review_rules": 24,
+    "sites": 36
+  },
+  "facts_seed": 20260820,
+  "files": {
+    "02_input/data/_generation_facts.json": {
+      "sha256": "41790a5d018df88dff9dc1c9f84f1a056d318abec0b36799a269b76a3097937e",
+      "bytes": 1285
+    },
+    "02_input/data/check_events.csv": {
+      "sha256": "6c1e7170a93388f2eb61cd38e932bc50d5b92d2402a93769ea3703bc1d2fbb0f",
+      "bytes": 5762232
+    },
+    "02_input/data/checks.csv": {
+      "sha256": "6a845ae7b5ba43c099bb36e3ec26fd8f5141cee4b503e503ecd68e73c11b46f9",
+      "bytes": 3245737
+    },
+    "02_input/data/review_rules.csv": {
+      "sha256": "e3613226b64cd996e4a99a53469c0e08fb43e0a28ee4054066ac80754c416a01",
+      "bytes": 2799
+    },
+    "02_input/data/sites.csv": {
+      "sha256": "a493109b0ec57fc8f5546c983df90fd65f53b39c6976cc0e0a2953673bf6b199",
+      "bytes": 1906
+    },
+    "02_input/data/staff.csv": {
+      "sha256": "f3948b1a362bf6c04587a15324505c9cef56196d0312add8cd6043d011804356",
+      "bytes": 4800
+    },
+    "02_input/design/768_排布.png": {
+      "sha256": "5c1f94f321f0784aecda637dae7f6f5958669548a55d5669e9b8453fe270d813",
+      "bytes": 137539
+    },
+    "02_input/design/make_design.py": {
+      "sha256": "f1fde383a8d7f0375e8b87c6c68b578d147468bb7d9f4fa6ec3383448300e254",
+      "bytes": 12447
+    },
+    "02_input/design/总览页_1280.png": {
+      "sha256": "c48aa94c1f996a8031799b7c9a354b4741549c1e01a47226d5cc50bcc79279b6",
+      "bytes": 194643
+    },
+    "02_input/design/超时队列_1280.png": {
+      "sha256": "8676bd10144100bf0bda8aa534b76d17e70da4bc7bc17dafaa93cd8ed4239389",
+      "bytes": 163239
+    },
+    "02_input/docs/字段字典.md": {
+      "sha256": "4493f9008d6a3cf3937121b3b3536ef41577a630d32ea3aa5ff5d7d3143b8403",
+      "bytes": 9251
+    },
+    "02_input/docs/数据说明.md": {
+      "sha256": "bfab71f20212cfa8a4b20120e56c6e32a7b5cb5e335ba6979f17b3553e050def",
+      "bytes": 6156
+    },
+    "02_input/scripts/gen_data.py": {
+      "sha256": "f3fb2221af3d7949e8a417c57f5fcee1b5ad64c60919562758f597c2ef2a5c7b",
+      "bytes": 25739
+    }
+  },
+  "how_to_check": "python3 04_verifier/verify_sources.py --check"
+}

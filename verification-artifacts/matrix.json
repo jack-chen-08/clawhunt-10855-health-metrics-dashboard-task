@@ -1,0 +1,246 @@
+{
+  "generated_by": "scripts/run_matrix.py",
+  "generated_at": "2026-12-26T20:10:09+0800",
+  "assertions_per_case": 18,
+  "verifier": "04_verifier/verify.ts（纯 node+tsx，不启浏览器；18 条与 04_rubric/rubric.json 一一对应）",
+  "expectation_rule": "expect=pass 须 exit 0 且 failed=0；expect=fail 须 exit!=0 且 failed>=1",
+  "cases_total": 10,
+  "cases_ok": 10,
+  "all_ok": true,
+  "summary": {
+    "02_starter": {
+      "passed": 15,
+      "failed": 3,
+      "exit_code": 1,
+      "ok": true
+    },
+    "03_reference": {
+      "passed": 18,
+      "failed": 0,
+      "exit_code": 0,
+      "ok": true
+    },
+    "alt1": {
+      "passed": 18,
+      "failed": 0,
+      "exit_code": 0,
+      "ok": true
+    },
+    "variants/partial_fix_d2": {
+      "passed": 15,
+      "failed": 3,
+      "exit_code": 1,
+      "ok": true
+    },
+    "mutants/m1_first_review_uses_intervene": {
+      "passed": 17,
+      "failed": 1,
+      "exit_code": 1,
+      "ok": true
+    },
+    "mutants/m2_reflag_count_not_dedup": {
+      "passed": 16,
+      "failed": 2,
+      "exit_code": 1,
+      "ok": true
+    },
+    "mutants/m3_no_timezone_convert": {
+      "passed": 16,
+      "failed": 2,
+      "exit_code": 1,
+      "ok": true
+    },
+    "mutants/m4_overdue_uses_gt": {
+      "passed": 17,
+      "failed": 1,
+      "exit_code": 1,
+      "ok": true
+    },
+    "mutants/m5_zero_adherence_as_one": {
+      "passed": 17,
+      "failed": 1,
+      "exit_code": 1,
+      "ok": true
+    },
+    "mutants/m6_unstable_tie_order": {
+      "passed": 17,
+      "failed": 1,
+      "exit_code": 1,
+      "ok": true
+    }
+  },
+  "cases": [
+    {
+      "name": "02_starter",
+      "target": "02_starter",
+      "role": "起手稿（三处口径缺陷：D1 时区、D2 超时判定用大于、D3 依从性 0 分当 1 分）",
+      "expect": "fail",
+      "passed": 15,
+      "failed": 3,
+      "total": 18,
+      "failed_checks": [
+        "F4",
+        "Q1",
+        "Q3"
+      ],
+      "exit_code": 1,
+      "seconds": 2.36,
+      "summary_line": "SUMMARY target=02_starter passed=15 failed=3 total=18",
+      "ok": true,
+      "log": "verification-artifacts/logs/verify_02_starter.txt"
+    },
+    {
+      "name": "03_reference",
+      "target": "03_reference",
+      "role": "参考成品（Vite+React+TS+ECharts）",
+      "expect": "pass",
+      "passed": 18,
+      "failed": 0,
+      "total": 18,
+      "failed_checks": [],
+      "exit_code": 0,
+      "seconds": 1.87,
+      "summary_line": "SUMMARY target=03_reference passed=18 failed=0 total=18",
+      "ok": true,
+      "log": "verification-artifacts/logs/verify_03_reference.txt"
+    },
+    {
+      "name": "alt1",
+      "target": "alt1",
+      "role": "等价实现（Vanilla TS + 手写 SVG，无 React/ECharts）",
+      "expect": "pass",
+      "passed": 18,
+      "failed": 0,
+      "total": 18,
+      "failed_checks": [],
+      "exit_code": 0,
+      "seconds": 1.78,
+      "summary_line": "SUMMARY target=alt1 passed=18 failed=0 total=18",
+      "ok": true,
+      "log": "verification-artifacts/logs/verify_alt1.txt"
+    },
+    {
+      "name": "variants/partial_fix_d2",
+      "target": "variants/partial_fix_d2",
+      "role": "半修稿（incomplete 反例）：02_starter 只修好 D2，D1 与 D3 仍在，仍应判 FAIL",
+      "expect": "fail",
+      "passed": 15,
+      "failed": 3,
+      "total": 18,
+      "failed_checks": [
+        "F4",
+        "Q1",
+        "Q3"
+      ],
+      "exit_code": 1,
+      "seconds": 2.1,
+      "summary_line": "SUMMARY target=variants/partial_fix_d2 passed=15 failed=3 total=18",
+      "ok": true,
+      "log": "verification-artifacts/logs/verify_variants_partial_fix_d2.txt"
+    },
+    {
+      "name": "mutants/m1_first_review_uses_intervene",
+      "target": "mutants/m1_first_review_uses_intervene",
+      "role": "M1 单点变异体：超时判定里首次复核用时误用 intervened_at − created_at（应为 first_review_at − created_at）（预期被抓：F4）",
+      "expect": "fail",
+      "passed": 17,
+      "failed": 1,
+      "total": 18,
+      "failed_checks": [
+        "F4"
+      ],
+      "exit_code": 1,
+      "seconds": 2.13,
+      "summary_line": "SUMMARY target=mutants/m1_first_review_uses_intervene passed=17 failed=1 total=18",
+      "ok": true,
+      "log": "verification-artifacts/logs/verify_mutants_m1_first_review_uses_intervene.txt"
+    },
+    {
+      "name": "mutants/m2_reflag_count_not_dedup",
+      "target": "mutants/m2_reflag_count_not_dedup",
+      "role": "M2 单点变异体：复查异常率分子按复查异常次数累加，而不是按个案去重（预期被抓：Q2）",
+      "expect": "fail",
+      "passed": 16,
+      "failed": 2,
+      "total": 18,
+      "failed_checks": [
+        "Q1",
+        "Q2"
+      ],
+      "exit_code": 1,
+      "seconds": 2.12,
+      "summary_line": "SUMMARY target=mutants/m2_reflag_count_not_dedup passed=16 failed=2 total=18",
+      "ok": true,
+      "log": "verification-artifacts/logs/verify_mutants_m2_reflag_count_not_dedup.txt"
+    },
+    {
+      "name": "mutants/m3_no_timezone_convert",
+      "target": "mutants/m3_no_timezone_convert",
+      "role": "M3 单点变异体：去掉时区换算：带 Z 后缀的时间戳直接按 UTC 挂钟时间入库（44 行归日错位）（预期被抓：Q1、Q2、Q3）",
+      "expect": "fail",
+      "passed": 16,
+      "failed": 2,
+      "total": 18,
+      "failed_checks": [
+        "F4",
+        "Q3"
+      ],
+      "exit_code": 1,
+      "seconds": 2.22,
+      "summary_line": "SUMMARY target=mutants/m3_no_timezone_convert passed=16 failed=2 total=18",
+      "ok": true,
+      "log": "verification-artifacts/logs/verify_mutants_m3_no_timezone_convert.txt"
+    },
+    {
+      "name": "mutants/m4_overdue_uses_gt",
+      "target": "mutants/m4_overdue_uses_gt",
+      "role": "M4 单点变异体：超时判定改用「大于」：等于时限不再算超时（首复恰好等于时限的个案漏出队列）（预期被抓：F4）",
+      "expect": "fail",
+      "passed": 17,
+      "failed": 1,
+      "total": 18,
+      "failed_checks": [
+        "F4"
+      ],
+      "exit_code": 1,
+      "seconds": 2.25,
+      "summary_line": "SUMMARY target=mutants/m4_overdue_uses_gt passed=17 failed=1 total=18",
+      "ok": true,
+      "log": "verification-artifacts/logs/verify_mutants_m4_overdue_uses_gt.txt"
+    },
+    {
+      "name": "mutants/m5_zero_adherence_as_one",
+      "target": "mutants/m5_zero_adherence_as_one",
+      "role": "M5 单点变异体：依从性 0 分占位值当 1 分计入，而不是视为未评分（预期被抓：Q1）",
+      "expect": "fail",
+      "passed": 17,
+      "failed": 1,
+      "total": 18,
+      "failed_checks": [
+        "Q1"
+      ],
+      "exit_code": 1,
+      "seconds": 2.5,
+      "summary_line": "SUMMARY target=mutants/m5_zero_adherence_as_one passed=17 failed=1 total=18",
+      "ok": true,
+      "log": "verification-artifacts/logs/verify_mutants_m5_zero_adherence_as_one.txt"
+    },
+    {
+      "name": "mutants/m6_unstable_tie_order",
+      "target": "mutants/m6_unstable_tie_order",
+      "role": "M6 单点变异体：超时队列并列时不再按个案编号升序（只留主序，并列顺序随输入顺序漂移）（预期被抓：F5）",
+      "expect": "fail",
+      "passed": 17,
+      "failed": 1,
+      "total": 18,
+      "failed_checks": [
+        "F5"
+      ],
+      "exit_code": 1,
+      "seconds": 2.66,
+      "summary_line": "SUMMARY target=mutants/m6_unstable_tie_order passed=17 failed=1 total=18",
+      "ok": true,
+      "log": "verification-artifacts/logs/verify_mutants_m6_unstable_tie_order.txt"
+    }
+  ]
+}

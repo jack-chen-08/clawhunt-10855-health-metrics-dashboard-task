@@ -1,0 +1,108 @@
+{
+  "package": "10855_健康指标题包",
+  "title": "B1 Visual Coding 数据看板·健康指标·专家",
+  "spec": "标书 10855.md（我方投标承诺 = 交付规格）",
+  "files_total_excluding_manifest": 478,
+  "files_total_including_manifest_and_sums": 480,
+  "bytes_files_excluding_manifest": 11880533,
+  "per_top_dir": {
+    ".": {
+      "files": 3,
+      "bytes": 23318
+    },
+    "01_requirement": {
+      "files": 4,
+      "bytes": 20288
+    },
+    "02_input": {
+      "files": 14,
+      "bytes": 9570697
+    },
+    "02_starter": {
+      "files": 40,
+      "bytes": 226793
+    },
+    "03_reference": {
+      "files": 39,
+      "bytes": 225193
+    },
+    "04_rubric": {
+      "files": 5,
+      "bytes": 72629
+    },
+    "04_verifier": {
+      "files": 11,
+      "bytes": 60196
+    },
+    "05_license": {
+      "files": 88,
+      "bytes": 581867
+    },
+    "alt1": {
+      "files": 25,
+      "bytes": 174861
+    },
+    "docs": {
+      "files": 3,
+      "bytes": 37942
+    },
+    "evidence": {
+      "files": 11,
+      "bytes": 59369
+    },
+    "mutants": {
+      "files": 181,
+      "bytes": 552830
+    },
+    "scripts": {
+      "files": 2,
+      "bytes": 15601
+    },
+    "variants": {
+      "files": 40,
+      "bytes": 226141
+    },
+    "verification-artifacts": {
+      "files": 12,
+      "bytes": 32808
+    }
+  },
+  "csv_rows_excluding_header": {
+    "02_input/data/check_events.csv": 89799,
+    "02_input/data/checks.csv": 17879,
+    "02_input/data/review_rules.csv": 23,
+    "02_input/data/sites.csv": 35,
+    "02_input/data/staff.csv": 127,
+    "05_license/licenses_transitive.csv": 81
+  },
+  "data_seed": 20260820,
+  "rubric": {
+    "total": 18,
+    "visual": 6,
+    "functional": 8,
+    "quantitative": 4,
+    "auto": 16,
+    "manual": 2
+  },
+  "mutants": {
+    "total": 6,
+    "killed": 6
+  },
+  "excluded_from_package": [
+    "node_modules/",
+    "dist/",
+    "test-results/",
+    "__pycache__/",
+    "*.tsbuildinfo",
+    "tests/results.json",
+    ".git/"
+  ],
+  "sums_note": "evidence/sha256sums.txt 覆盖除自身外的全部交付物文件（含本 MANIFEST.json）；在包根执行 sha256sum -c evidence/sha256sums.txt",
+  "how_to_verify": [
+    "python3 04_verifier/generate_manifest.py --check",
+    "python3 04_verifier/verify_sources.py",
+    "python3 scripts/run_matrix.py",
+    "bash run.sh --fast",
+    "sha256sum -c evidence/sha256sums.txt"
+  ]
+}

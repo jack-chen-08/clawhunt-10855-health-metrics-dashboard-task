@@ -1,0 +1,141 @@
+{
+  "generated_by": "04_verifier/run_mutants.py",
+  "method": "每个变异体由 04_verifier/build_mutants.py 从 03_reference 复制并只改一处；跑 04_verifier/verify.ts 的 18 条断言，至少一条 FAIL 即视为被杀",
+  "mutants_total": 6,
+  "mutants_killed": 6,
+  "survivors": [],
+  "mutants": [
+    {
+      "id": "M1",
+      "dir": "m1_first_review_uses_intervene",
+      "mutated_file": "src/agg/review.ts",
+      "mutated_logic": "超时判定里首次复核用时误用 intervened_at − created_at（应为 first_review_at − created_at）",
+      "expected_failed_checks": [
+        "F4"
+      ],
+      "failed_checks": [
+        "F4"
+      ],
+      "failed_checks_detail": [
+        "F4 超时判定口径"
+      ],
+      "killed": true,
+      "exit_code": 1,
+      "seconds": 1.16,
+      "command": "cd 03_reference && TARGET=mutants/m1_first_review_uses_intervene ./node_modules/.bin/tsx ../04_verifier/verify.ts",
+      "summary_line": "SUMMARY target=mutants/m1_first_review_uses_intervene passed=17 failed=1 total=18",
+      "log": "evidence/verifier_mutants_m1_first_review_uses_intervene.txt"
+    },
+    {
+      "id": "M2",
+      "dir": "m2_reflag_count_not_dedup",
+      "mutated_file": "src/agg/kpi.ts",
+      "mutated_logic": "复查异常率分子按复查异常次数累加，而不是按个案去重",
+      "expected_failed_checks": [
+        "Q2"
+      ],
+      "failed_checks": [
+        "Q1",
+        "Q2"
+      ],
+      "failed_checks_detail": [
+        "Q1 五个指标卡与基线一致",
+        "Q2 复查异常率与基线一致"
+      ],
+      "killed": true,
+      "exit_code": 1,
+      "seconds": 1.24,
+      "command": "cd 03_reference && TARGET=mutants/m2_reflag_count_not_dedup ./node_modules/.bin/tsx ../04_verifier/verify.ts",
+      "summary_line": "SUMMARY target=mutants/m2_reflag_count_not_dedup passed=16 failed=2 total=18",
+      "log": "evidence/verifier_mutants_m2_reflag_count_not_dedup.txt"
+    },
+    {
+      "id": "M3",
+      "dir": "m3_no_timezone_convert",
+      "mutated_file": "src/data/clean.ts",
+      "mutated_logic": "去掉时区换算：带 Z 后缀的时间戳直接按 UTC 挂钟时间入库（44 行归日错位）",
+      "expected_failed_checks": [
+        "Q1",
+        "Q2",
+        "Q3"
+      ],
+      "failed_checks": [
+        "F4",
+        "Q3"
+      ],
+      "failed_checks_detail": [
+        "F4 超时判定口径",
+        "Q3 Top 8 排序与按日趋势一致"
+      ],
+      "killed": true,
+      "exit_code": 1,
+      "seconds": 1.19,
+      "command": "cd 03_reference && TARGET=mutants/m3_no_timezone_convert ./node_modules/.bin/tsx ../04_verifier/verify.ts",
+      "summary_line": "SUMMARY target=mutants/m3_no_timezone_convert passed=16 failed=2 total=18",
+      "log": "evidence/verifier_mutants_m3_no_timezone_convert.txt"
+    },
+    {
+      "id": "M4",
+      "dir": "m4_overdue_uses_gt",
+      "mutated_file": "src/agg/review.ts",
+      "mutated_logic": "超时判定改用「大于」：等于时限不再算超时（首复恰好等于时限的个案漏出队列）",
+      "expected_failed_checks": [
+        "F4"
+      ],
+      "failed_checks": [
+        "F4"
+      ],
+      "failed_checks_detail": [
+        "F4 超时判定口径"
+      ],
+      "killed": true,
+      "exit_code": 1,
+      "seconds": 1.12,
+      "command": "cd 03_reference && TARGET=mutants/m4_overdue_uses_gt ./node_modules/.bin/tsx ../04_verifier/verify.ts",
+      "summary_line": "SUMMARY target=mutants/m4_overdue_uses_gt passed=17 failed=1 total=18",
+      "log": "evidence/verifier_mutants_m4_overdue_uses_gt.txt"
+    },
+    {
+      "id": "M5",
+      "dir": "m5_zero_adherence_as_one",
+      "mutated_file": "src/data/clean.ts",
+      "mutated_logic": "依从性 0 分占位值当 1 分计入，而不是视为未评分",
+      "expected_failed_checks": [
+        "Q1"
+      ],
+      "failed_checks": [
+        "Q1"
+      ],
+      "failed_checks_detail": [
+        "Q1 五个指标卡与基线一致"
+      ],
+      "killed": true,
+      "exit_code": 1,
+      "seconds": 1.16,
+      "command": "cd 03_reference && TARGET=mutants/m5_zero_adherence_as_one ./node_modules/.bin/tsx ../04_verifier/verify.ts",
+      "summary_line": "SUMMARY target=mutants/m5_zero_adherence_as_one passed=17 failed=1 total=18",
+      "log": "evidence/verifier_mutants_m5_zero_adherence_as_one.txt"
+    },
+    {
+      "id": "M6",
+      "dir": "m6_unstable_tie_order",
+      "mutated_file": "src/agg/review.ts",
+      "mutated_logic": "超时队列并列时不再按个案编号升序（只留主序，并列顺序随输入顺序漂移）",
+      "expected_failed_checks": [
+        "F5"
+      ],
+      "failed_checks": [
+        "F5"
+      ],
+      "failed_checks_detail": [
+        "F5 超时队列排序稳定"
+      ],
+      "killed": true,
+      "exit_code": 1,
+      "seconds": 1.02,
+      "command": "cd 03_reference && TARGET=mutants/m6_unstable_tie_order ./node_modules/.bin/tsx ../04_verifier/verify.ts",
+      "summary_line": "SUMMARY target=mutants/m6_unstable_tie_order passed=17 failed=1 total=18",
+      "log": "evidence/verifier_mutants_m6_unstable_tie_order.txt"
+    }
+  ]
+}
